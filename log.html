@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>log in page</title>
+    <style>
+        body {
+            font-family: Arial,  sans-serif;
+            background: linear-gradient(135deg,#2563eb,#1e40af);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 350px;
+        }
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input.error {
+            border-color: red;
+            background: #fee2e2;
+        }
+        .error-message {
+            color: red;
+            font-size: 13px;
+            margin-top:30px;
+        }
+        button{
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+  <div class="login-container" >
+    <h2>user Login</h2>
+    <form id="loginform" novalidate>
+        <div class="form-group">
+            <label for="username">username (Email)</label>
+            <input type="text" id="username" placeholder="enter your email">
+            <div class="error-message" id="emailError"></div>
+            </div>
+            <div class="form-group">
+                <label for="password">password</label>
+                <input type="password" id="password" placeholder="enter your password">
+                <div class="error-message" id="password-Error"></div>
+            </div>
+            <button type="submit">log In</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById("loginform").addEventListener("submit"(e))
+        document.getElementById("emailerror").textContent="";
+        document.querySelectorAll("input").forEach(el > el.classlist.remove("error"));
+        let valid = true;
+        const email = document.getElementById("username");
+        const emailpattern = /^[^\s@] +@[^\s@]+\.[^\s@]+$/;
+        if (!emailpattern.test(email.value)) {
+            document.getElementById("emailError").textContent = "wrong Email";
+            email.classList.add("error");
+        }
+        const password = 
+        document.getElementById("password");
+        if (password.value.trin()===""){
+            document.getElementById("passwordError").textContent = "password is required";
+        password.classList.add("error");
+        valid = false;
+
+        }
+         if (valid) {
+            alert("Login successful")
+         }
+
+        
+    </script>
+</body>
+</html>
